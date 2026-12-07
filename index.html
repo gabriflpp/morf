@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>morf · lista de espera</title>
+<meta name="claude:search" content="Página de lista de espera de morf, la maleta de cabina de órbita. La palabra morf gigante en el centro, con un −10 % en rojo, sobre una maleta dibujada con puntos tramados en gris y rojo. Debajo, una casilla de correo mínima para recibir novedades, lanzamientos y ofertas.">
+<meta name="description" content="morf, la maleta que cambia con el viaje. Déjanos tu correo: −10 % y envío gratis en el lanzamiento.">
+<meta name="theme-color" content="#F2F1EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: callada y segura; casi nada de texto.
+   IDEA: un cartel de lanzamiento: el nombre delante, el producto tramado detrás.
+   PICTURE: la maleta en trama de puntos (gris y rojo de marca) ocupando la pantalla.
+   COLOUR and TYPE: papel cálido, carbón, rojo señal; Martian Mono para la marca, Alte Haas Grotesk para el resto.
+   LAYOUT: logo centrado arriba, nombre y correo en el centro óptico, nada más. */
+@font-face{font-family:"Alte Haas Grotesk";src:url(assets/fonts/AlteHaasGrotesk-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Alte Haas Grotesk";src:url(assets/fonts/AlteHaasGrotesk-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{color-scheme:light;--paper:#F2F1EE;--ink:#141414;--grafito:#4A4A48;--rojo:#D42A20;
+  --sans:"Alte Haas Grotesk",Arial,Helvetica,sans-serif;--marca:"Martian Mono","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.page{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+
+/* trama de fondo */
+.art{position:absolute;left:50%;top:52%;height:min(92svh,1100px,165vw);width:auto;max-width:none;transform:translate(-50%,-50%);
+  image-rendering:pixelated;pointer-events:none;user-select:none;animation:fade 1.2s ease-out both}
+@keyframes fade{from{opacity:0}}
+
+/* logo */
+header{position:relative;z-index:2;padding:24px 0 0}
+.logo{display:inline-flex;background:var(--rojo);padding:8px 13px 9px;text-decoration:none}
+.logo span{font:500 15px/1 var(--marca);letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fbfbfa 0%,#d4d4d1 38%,#9a9a97 52%,#ecece9 70%,#c2c2bf 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* nombre */
+main{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px 6vh;width:100%}
+.name{position:relative;margin:0;font:400 clamp(96px,22vw,340px)/.8 var(--marca);letter-spacing:-.06em;white-space:nowrap}
+.name sup{display:inline-block;vertical-align:top;position:relative;top:.02em;margin-left:.34em;font:700 clamp(18px,3.2vw,48px)/1 var(--sans);letter-spacing:-.02em;color:var(--rojo)}
+
+/* correo */
+.mail{margin-top:clamp(32px,4.5vw,56px);width:min(520px,100%);text-align:center}
+form{display:flex;align-items:center;border-bottom:2px solid var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input{flex:1;font:inherit;font-size:21px;padding:14px 4px;border:0;background:transparent;color:var(--ink);outline:none;border-radius:0;-webkit-appearance:none;min-height:50px}
+input::placeholder{color:var(--ink);opacity:.75}
+button{font:inherit;font-size:28px;line-height:1;width:56px;height:56px;border:0;background:transparent;color:var(--ink);cursor:pointer;flex:none}
+button:hover{color:var(--rojo)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
+.sub{margin:14px 0 0;font-size:16px;color:var(--ink)}
+.sub,input,.ok{text-shadow:0 0 4px var(--paper),0 0 10px var(--paper)}
+.err{color:var(--rojo)}
+.ok{display:none;font-size:21px;padding:14px 0;border-bottom:2px solid var(--ink)}
+footer{position:relative;z-index:2;padding:0 18px 22px;font-size:13px;color:var(--grafito);text-align:center}
+.sent form{display:none}.sent .ok{display:block;animation:fade .4s ease-out}
+</style>
+</head>
+<body>
+<div class="page">
+  <img class="art" src="assets/img/morf_dither.png" alt="" width="945" height="1400">
+
+  <header><a class="logo" href="#" aria-label="órbita"><span>(ó) órbita</span></a></header>
+
+  <main>
+    <h1 class="name">morf<sup>−10%</sup></h1>
+
+    <div class="mail" id="box" aria-live="polite">
+      <form id="f" novalidate>
+        <label class="sr" for="email">tu correo</label>
+        <input id="email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="tu correo electrónico" required>
+        <button type="submit" aria-label="avisadme">→</button>
+      </form>
+      <p class="ok">apuntado. te avisaremos.</p>
+      <p class="sub" id="sub">novedades, lanzamientos y ofertas. al salir, −10&nbsp;% y envío gratis.</p>
+    </div>
+  </main>
+
+  <footer>® órbita 2026 · todos los derechos reservados</footer>
+</div>
+
+<script>
+{
+  const f=document.getElementById('f'),e=document.getElementById('email'),
+        box=document.getElementById('box'),sub=document.getElementById('sub');
+  const txt=sub.textContent,re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  f.addEventListener('submit',ev=>{
+    ev.preventDefault();                       // no se envía ni se guarda en ningún sitio
+    if(!re.test(e.value.trim())){sub.textContent='revisa el correo.';sub.classList.add('err');e.focus();return;}
+    e.value='';sub.textContent=txt;sub.classList.remove('err');
+    box.classList.add('sent');
+  });
+  e.addEventListener('input',()=>{if(sub.classList.contains('err')){sub.textContent=txt;sub.classList.remove('err');}});
+}
+</script>
+</body>
+</html>
